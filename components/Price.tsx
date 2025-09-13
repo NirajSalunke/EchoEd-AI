@@ -32,7 +32,7 @@ const plans = [
   },
 ];
 
-function formatINR(v) {
+function formatINR(v: number) {
   if (v === 0) return "Free";
   return `₹${v.toLocaleString("en-IN")}`;
 }
