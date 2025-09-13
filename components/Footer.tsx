@@ -1,6 +1,8 @@
 "use client";
 import { BoxReveal } from "@/components/magicui/box-reveal";
 import { useInView } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import { useRef } from "react";
 
 export function Footer() {
@@ -26,20 +28,23 @@ export function Footer() {
           <BoxReveal boxColor={"#5046e6"} duration={0.5}>
             <div className="mt-6 space-y-2 flex gap-5">
               <p>
-                <a target="_blank" href="mailto:nirajsalunke07@gmail.com">
+                <Link target="_blank" href="mailto:nirajsalunke07@gmail.com">
                   <img
                     alt="mail"
                     src="https://skillicons.dev/icons?i=gmail&perline=1"
                   />
-                </a>
+                </Link>
               </p>
               <p>
-                <a target="_blank" href="https://www.npmjs.com/~ctrlaltniraj">
+                <Link
+                  target="_blank"
+                  href="https://www.npmjs.com/~ctrlaltniraj"
+                >
                   <img
                     alt="npm"
                     src="https://skillicons.dev/icons?i=npm&perline=1"
                   />
-                </a>
+                </Link>
               </p>
             </div>
           </BoxReveal>

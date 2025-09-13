@@ -1,4 +1,5 @@
 // db.ts
+import { userM } from "@/components/ChatTest";
 import { openDB } from "idb";
 
 const DB_NAME = "chatbot-db";
@@ -17,7 +18,7 @@ export async function getDB() {
   });
 }
 
-export async function saveMessage(message: any) {
+export async function saveMessage(message: userM) {
   const db = await getDB();
   return db.add(STORE_NAME, message);
 }

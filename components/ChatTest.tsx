@@ -11,11 +11,15 @@ const AVATARS = {
   user: <User className="text-indigo-500" size={20} />,
   bot: <Bot className="text-green-500" size={20} />,
 };
-
+export type userM = {
+  type: string;
+  text: string;
+  timestamp: number;
+};
 const ChatTest: React.FC = () => {
   const { user } = useUser();
   const [sessionId, setSessionId] = useState(uuidv4());
-  const [messages, setMessages] = useState<any[]>([]);
+  const [messages, setMessages] = useState<userM[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);

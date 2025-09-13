@@ -1,11 +1,10 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Copy, RefreshCcw, Eye, EyeOff, KeyRound } from "lucide-react";
 import { toast } from "sonner"; // shadcn toast
 import api from "@/lib/api";
 import { useUser } from "@clerk/nextjs";
 
-const sampleApiKey = "sk-7h1s1sABCDXXXXXXxy9nF@keY";
 const sdkInstallCommand = "npm install @echoed-ai/sdk";
 
 export function ApiKeySection({

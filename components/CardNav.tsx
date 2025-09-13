@@ -1,15 +1,9 @@
 "use client";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, CheckCircle } from "lucide-react";
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  SignOutButton,
-} from "@clerk/nextjs";
+import { ArrowUpRight } from "lucide-react";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 type CardNavLink = {
   label: string;
   href: string;

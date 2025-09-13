@@ -204,7 +204,7 @@ function FeatureCard({
 }: {
   title: string;
   desc: string;
-  icon: any;
+  icon: (props: { className: string }) => React.JSX.Element;
 }) {
   return (
     <div className="flex cursor-target items-start gap-4 bg-white/3 p-4 rounded-2xl border border-white/6">
@@ -229,7 +229,7 @@ function Testimonial({ quote, name }: { quote: string; name: string }) {
 }
 
 /* ---- Simple SVG icons ---- */
-function CalendarIcon(props: any) {
+function CalendarIcon(props: { className: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -256,7 +256,7 @@ function CalendarIcon(props: any) {
   );
 }
 
-function ShieldIcon(props: any) {
+function ShieldIcon(props: { className: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -275,7 +275,7 @@ function ShieldIcon(props: any) {
   );
 }
 
-function MapIcon(props: any) {
+function MapIcon(props: { className: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -294,7 +294,7 @@ function MapIcon(props: any) {
   );
 }
 
-function TranslateIcon(props: any) {
+function TranslateIcon(props: { className: string }) {
   return (
     <svg
       viewBox="0 0 24 24"

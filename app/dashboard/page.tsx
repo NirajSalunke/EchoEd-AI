@@ -25,7 +25,7 @@ import { useTab } from "@/components/hooks/tab-context";
 import { useUser } from "@clerk/nextjs";
 
 export default function Page() {
-  const { mainTab, setMainTab, subTab, setSubTab } = useTab();
+  const { mainTab, subTab } = useTab();
   const user = useUser();
   if (!user.isSignedIn) {
     return <Oops />;

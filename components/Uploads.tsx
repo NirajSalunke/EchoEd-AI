@@ -7,6 +7,7 @@ import api from "@/lib/api";
 import { useUser } from "@clerk/nextjs";
 import { toast } from "sonner";
 import Link from "next/link";
+import { AxiosProgressEvent } from "axios";
 
 type UploadedFile = {
   id: string;
@@ -35,27 +36,6 @@ function formatBytes(bytes: number) {
   const i = Math.floor(Math.log(bytes) / Math.log(k));
   return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + " " + sizes[i];
 }
-
-const sampleFiles: UploadedFile[] = [
-  {
-    id: "f_demo_001",
-    filename: "Syllabus_Sem1.pdf",
-    size: 234_123,
-    uploadedAt: "2025-09-10T10:15:00.000Z",
-    url: "/mock-files/Syllabus_Sem1.pdf",
-    uploading: false,
-    progress: 100,
-  },
-  {
-    id: "f_demo_002",
-    filename: "Campus_Map.pptx",
-    size: 1_240_982,
-    uploadedAt: "2025-09-09T08:05:00.000Z",
-    url: "/mock-files/Campus_Map.pptx",
-    uploading: false,
-    progress: 100,
-  },
-];
 
 function getExt(name: string) {
   return name?.split(".")?.pop()?.toLowerCase() ?? "";
@@ -195,7 +175,7 @@ export default function Uploads({
           headers: {
             email: user?.emailAddresses[0]?.emailAddress || "",
           },
-          onUploadProgress: (progressEvent: any) => {
+          onUploadProgress: (progressEvent: AxiosProgressEvent) => {
             if (!progressEvent.total) return;
             const percent = Math.round(
               (progressEvent.loaded / progressEvent.total) * 100
@@ -337,15 +317,11 @@ export default function Uploads({
     <div className="w-full">
       <div className="w-full max-w-4xl mx-auto min-h-96 border border-dashed bg-white dark:bg-black border-neutral-200 dark:border-neutral-800 rounded-lg p-6">
         <FileUpload
-          onChange={(ev: unknown) => {
-            if (Array.isArray(ev) && ev.length && ev[0] instanceof File) {
-              handleFileUpload(ev as File[]);
-            } else if (ev instanceof FileList) {
-              handleFileUpload(ev as FileList);
-            } else if ((ev as any)?.target?.files) {
-              handleFileUpload((ev as any).target.files as FileList);
+          onChange={(files) => {
+            if (files && files.length) {
+              handleFileUpload(files);
             } else {
-              console.log("Unknown FileUpload value:", ev);
+              console.log("No files uploaded");
             }
           }}
         />
@@ -372,7 +348,6 @@ export default function Uploads({
             {uploadedFiles.map((f) => {
               const ext = getExt(f.filename);
               const colorClass = fileColorClasses(ext);
-              const displayUrl = f.serverUrl ?? f.url;
               return (
                 <div
                   key={f.id}

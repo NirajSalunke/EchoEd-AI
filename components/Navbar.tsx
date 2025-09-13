@@ -1,7 +1,6 @@
 import React from "react";
 import CardNav from "./CardNav";
 import TargetCursor from "./TargetCursor";
-import { SignedIn, UserButton } from "@clerk/nextjs";
 
 export default function Navbar() {
   const items = [

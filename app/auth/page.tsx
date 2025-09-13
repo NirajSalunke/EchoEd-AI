@@ -57,7 +57,7 @@ export default function Page() {
   const [subMessage1, setsubMessage1] = useState("Log in");
   const [subVerify, setsubVerify] = useState("Verify");
 
-  const origin_api = process.env.NEXT_PUBLIC_BACKEND_URL;
+  // const origin_api = process.env.NEXT_PUBLIC_BACKEND_URL;
 
   if (!signUpLoaded || !signInLoaded) {
     return (
@@ -67,8 +67,12 @@ export default function Page() {
     );
   }
 
-  const getErrorMessage = (err: any) =>
-    err?.errors?.[0]?.message ?? err?.message ?? String(err ?? "Unknown error");
+  const getErrorMessage = (err: unknown): string => {
+    if (err instanceof Error) {
+      return err.message;
+    }
+    return String(err ?? "Unknown error");
+  };
 
   const eye = () => {
     if (togglePass === "password") {
@@ -100,7 +104,7 @@ export default function Page() {
         setsubMessage1("Try Again!");
         toast.error("Login incomplete");
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       setsubMessage1("Try Again!");
       toast.error("Something went Wrong, Try Again!", {
         description: getErrorMessage(error),
@@ -125,7 +129,7 @@ export default function Page() {
       });
       setPendingVerification(true);
       setsubMessage("Done!!");
-    } catch (error: any) {
+    } catch (error: Error | unknown) {
       console.error(error);
       setsubMessage("Try Again!!..");
       toast.error("Something went Wrong!", {
@@ -172,9 +176,8 @@ export default function Page() {
       );
       setsubVerify("Verified!");
       router.push("/auth");
-    } catch (error: any) {
-      const msg =
-        error?.errors?.[0]?.message ?? error?.message ?? String(error);
+    } catch (error: Error | unknown) {
+      const msg = getErrorMessage(error);
       toast.error("Something went Wrong!", { description: msg });
       setsubVerify("Not Verified");
     }
