@@ -1,6 +1,7 @@
 [submodule "echo-ai-frontend"]
 	path = echo-ai-frontend
 	url = https://github.com/NirajSalunke/echoedai.git
-[submodule "ecoed-ai-backend"]
-	path = ecoed-ai-backend
-	url = https://github.com/sojo06/EcoEd-AI-Backend
+[submodule "echoed-ai-backend"]
+	path = echoed-ai-backend
+	url = https://github.com/sojo06/EchoEd-AI-Backend
+
